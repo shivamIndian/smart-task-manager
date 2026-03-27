@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap");
+
+:root {
+  --ink: #102330;
+  --ink-soft: #4f6370;
+  --paper: #f4f9ff;
+  --card: #ffffff;
+  --card-border: #d7e4f2;
+  --accent: #0b7dbd;
+  --accent-deep: #085d8e;
+  --high: #cb3a2e;
+  --medium: #d68f13;
+  --low: #248f63;
+  --danger: #b0213c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, #d3ecff 0, transparent 45%),
+    radial-gradient(circle at 100% 100%, #c8ffe5 0, transparent 42%),
+    linear-gradient(160deg, #edf6ff 0%, #f6fff9 100%);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 26px rgba(16, 35, 48, 0.08);
+}
+
+.intro-panel {
+  background: linear-gradient(150deg, #ffffff 0%, #f3fbff 100%);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 1.8vw + 1rem, 2.2rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.stats-chip {
+  margin-top: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: #dff4ff;
+  color: #0a6498;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.error-banner {
+  background: #ffecef;
+  border: 1px solid #ffc9d1;
+  color: var(--danger);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  font-weight: 600;
+}
+
+.content-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 360px minmax(0, 1fr);
+}
+
+.task-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #c8d9e9;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(11, 125, 189, 0.2);
+  border-color: var(--accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+button:hover:enabled {
+  transform: translateY(-1px);
+  background: var(--accent-deep);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.ghost-button {
+  background: #e7f5ff;
+  color: #0a6498;
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid #deebf8;
+  border-left-width: 6px;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #fbfdff;
+}
+
+.task-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.task-card p {
+  margin: 0 0 0.35rem;
+  color: #375463;
+  white-space: pre-wrap;
+}
+
+.task-card small {
+  color: #5c7788;
+}
+
+.task-card button {
+  background: #ffeef2;
+  color: #af1f3f;
+  flex-shrink: 0;
+}
+
+.task-card button:hover:enabled {
+  background: #ffdce4;
+}
+
+.priority-high {
+  border-left-color: var(--high);
+}
+
+.priority-medium {
+  border-left-color: var(--medium);
+}
+
+.priority-low {
+  border-left-color: var(--low);
+}
+
+.briefing-panel {
+  background: linear-gradient(160deg, #ffffff 0%, #f4fbff 100%);
+}
+
+.briefing-output {
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid #d7e4f2;
+  padding: 0.85rem;
+  min-height: 170px;
+  white-space: pre-wrap;
+  font-family: "Courier New", monospace;
+  background: #fbfeff;
+  color: #173646;
+}
+
+.muted {
+  color: #658192;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
